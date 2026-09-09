@@ -1,143 +1,108 @@
-# Spatial and Temporal Effects of Armed Conflict on Satellite-Derived XCO2 in Ukraine
+# Spatial and temporal effects of armed conflict on satellite-derived XCO₂ in Ukraine during the Russia–Ukraine conflict
 
+This repository contains the code and supporting materials used for the manuscript:
 
-This repository contains the R scripts and processed datasets used for the manuscript:
+**"Spatial and temporal effects of armed conflict on satellite-derived XCO₂ in Ukraine during the Russia–Ukraine conflict"**
 
-"Spatial and Temporal Effects of Armed Conflict on Satellite-Derived XCO₂ in Ukraine during the Russia-Ukraine Conflict"
+This study investigates the spatial and temporal effects of armed conflict exposure on satellite-derived atmospheric XCO₂ concentrations in Ukraine during the Russia–Ukraine conflict. The analysis integrates satellite observations, georeferenced conflict records, meteorological variables, and spatial econometric models to examine conflict-associated variations in atmospheric XCO₂.
 
+## Repository contents
 
-## Overview
+### Spatial autoregressive (SAR) analysis
 
-This study investigates how armed conflict exposure is associated with satellite-derived atmospheric CO₂ concentrations (XCO₂).
+The following scripts implement the main spatial econometric analyses:
 
-We construct a monthly spatial panel dataset covering Ukraine from August 2019 to November 2023 and estimate two-way fixed-effects spatial autoregressive models.
+- `SAR_four_models_COVID_toggle.R`
 
+  Estimates the baseline two-way fixed-effects spatial autoregressive (SAR) models under different conflict exposure windows.
 
-## Study design
+- `SAR_bootstrap.R`
 
-Spatial unit:
-- PRIO-GRID 0.5° × 0.5° cells
+  Performs bootstrap inference for SAR models and estimates confidence intervals for direct, indirect, and total spatial impacts.
 
-Temporal coverage:
-- August 2019 – November 2023
+### Spatial model diagnostics
 
-Observation:
-- 224 grid cells
-- 52 months
+- `LM_test.R`
 
+  Conducts Lagrange Multiplier (LM) tests to evaluate spatial dependence and model specification.
 
-## Data sources
+- `WALD.R`
 
-### Satellite-derived XCO₂
+  Performs Wald tests for spatial model comparison and specification assessment.
 
-Source:
-NASA Orbiting Carbon Observatory-3 (OCO-3)
+### Counterfactual analysis
 
-Product:
-OCO3_L2_Lite_FP Version 11r
+- `CausalImpact_final_Ukraine.R`
 
+  Performs Bayesian structural time-series counterfactual analysis to evaluate deviations between observed and counterfactual XCO₂ concentrations following the onset of the full-scale conflict.
 
-### Armed conflict data
+### Figure generation
 
-Source:
-Uppsala Conflict Data Program Georeferenced Event Dataset (UCDP-GED)
+- `image_7_SAR.py`
 
-Variable:
-- conflict-related fatalities
-- conflict event counts
+  Generates visualization outputs associated with the SAR analyses.
 
+- `Figure_1.pdf`
 
-### Meteorological variables
+  Spatial and temporal overview of conflict-related fatalities.
 
-Source:
-ERA5 reanalysis dataset
+- `Figure_2.pdf`
 
-Variables:
-- temperature
-- precipitation
-- wind speed
+  Counterfactual analysis results.
 
+- `Figure_3.pdf`
 
-## Repository structure
+  Event-time analysis results.
 
+## Data
 
-scripts/
-    R scripts for data processing and analysis
+The analyses use a monthly grid-cell dataset integrating:
 
-data/
-    processed datasets used for modelling
+- satellite-derived XCO₂ observations from NASA OCO-3;
+- georeferenced conflict event records;
+- ERA5 meteorological variables;
+- environmental covariates.
 
-results/
-    generated tables and figures
+The processed analytical dataset used in the analyses is:
 
+`merged_conflict_era5_env_frp_201908_202311.csv`
 
-## Workflow
-
-
-1. Process satellite XCO₂ observations
-
-2. Aggregate conflict events to spatial grids
-
-3. Construct monthly panel dataset
-
-4. Generate conflict exposure windows:
-
-   - short-term (0–3 months)
-   - medium-term (4–7 months)
-   - long-term (8–12 months)
-
-5. Estimate spatial autoregressive models
-
-6. Decompose direct, indirect, and total spatial effects
-
-7. Conduct robustness analyses
-
+Original datasets should be obtained from their respective data providers according to their access policies and data-use requirements.
 
 ## Software requirements
 
-R version:
->= 4.x
+### R
 
+The analyses were conducted using R.
 
-Main packages:
+Required packages include:
 
-- sf
-- terra
-- tidyverse
-- spdep
 - splm
-- spatialreg
-- ggplot2
+- spdep
+- plm
+- sf
+- CausalImpact
+- dplyr
+- tidyr
+- readr
 
+### Python
 
-## Reproducibility
+The figure-generation scripts require Python.
 
-Run scripts in numerical order:
+Required packages include:
 
-01_download_data.R
+- pandas
+- geopandas
+- numpy
+- matplotlib
 
-02_process_XCO2.R
+## Reproducing the analyses
 
-03_process_conflict.R
+The analyses reported in the manuscript can be reproduced using the scripts provided in this repository. The recommended workflow is to first run `CausalImpact_final_Ukraine.R` to perform the Bayesian structural time-series counterfactual analysis and evaluate deviations between observed and counterfactual XCO₂ concentrations after the onset of the full-scale conflict. The spatial autoregressive (SAR) analyses can then be reproduced using `SAR_four_models_COVID_toggle.R`, which estimates the two-way fixed-effects SAR models under different conflict exposure windows. Bootstrap inference for the SAR spatial impacts, including direct, indirect, and total effects, can be obtained using `SAR_bootstrap.R`. Spatial model diagnostics and specification tests can be reproduced using `LM_test.R` and `WALD.R`. Finally, `image_7_SAR.py` can be used to generate the SAR-related visualization outputs reported in the manuscript.
 
-04_merge_panel_data.R
+## Reproducibility statement
 
-05_construct_exposure_windows.R
+All statistical analyses and figures reported in the manuscript were generated using the scripts provided in this repository.
 
-06_SAR_model.R
-
-07_effect_decomposition.R
-
-08_robustness_checks.R
-
-
-## Citation
-
-If you use this repository, please cite:
-
-A citation entry will be provided after the repository is archived on Zenodo.
-
-
-## License
-
-MIT License
+This repository is intended to facilitate transparency and reproducibility of the reported analyses.
