@@ -47,11 +47,12 @@ invisible(
 # paths
 # ============================================================
 
-DATA_PATH <- "D:/data/ACLED/merged_conflict_era5_env_frp_201908_202311.csv"
-
-SHP_PATH  <- "D:/data/shp/PRIO-GRID/PRIO-GRID.shp"
-
-OUT_DIR <- "D:/data/ACLED/results_LM_Hausman_tests_deaths"
+script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
+ROOT <- if (length(script)) dirname(dirname(normalizePath(script))) else getwd()
+EXTERNAL <- Sys.getenv("XCO2_DATA_DIR", unset = file.path(dirname(ROOT), "external_data"))
+DATA_PATH <- file.path(ROOT, "merged_conflict_era5_env_frp_201908_202311.csv")
+SHP_PATH <- file.path(EXTERNAL, "shp", "PRIO-GRID", "PRIO-GRID.shp")
+OUT_DIR <- file.path(ROOT, "results", "LM")
 
 if(!dir.exists(OUT_DIR)){
   dir.create(OUT_DIR, recursive = TRUE)
@@ -228,38 +229,6 @@ grid_base <- grid %>%
   dplyr::arrange(gid)
 
 # ============================================================
-# COVID control
-# ============================================================
-
-pre_covid_co2 <- df_base %>%
-  dplyr::filter(
-    date < as.Date("2020-03-01")
-  ) %>%
-  dplyr::group_by(gid) %>%
-  dplyr::summarise(
-    pre_co2 = mean(CO2, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-df_base <- df_base %>%
-  dplyr::left_join(
-    pre_covid_co2,
-    by = "gid"
-  ) %>%
-  dplyr::mutate(
-    
-    covid_dummy = ifelse(
-      date >= as.Date("2020-03-01") &
-        date <= as.Date("2021-12-01"),
-      1,
-      0
-    ),
-    
-    covid_preco2 =
-      covid_dummy * pre_co2
-  )
-
-# ============================================================
 # create lags for ln_conflict_deaths
 # ============================================================
 
@@ -351,8 +320,7 @@ df_model <- df_base %>%
     conflict_long,
     precip,
     temp,
-    wind_speed,
-    covid_preco2
+    wind_speed
   ) %>%
   tidyr::drop_na()
 
@@ -415,8 +383,7 @@ base_formula <- CO2 ~
   conflict_long +
   precip +
   temp +
-  wind_speed +
-  covid_preco2
+  wind_speed
 
 # ============================================================
 # LM tests
