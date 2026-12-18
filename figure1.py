@@ -34,12 +34,12 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 WAR_START = pd.Timestamp("2022-02-01")
 
 CITY_LABELS = {
-    "Kyiv": (30.5234, 50.4501),
-    "Kharkiv": (36.2304, 49.9935),
-    "Donetsk": (37.8029, 48.0159),
-    "Luhansk": (39.3078, 48.5740),
-    "Zaporizhzhia": (35.1396, 47.8388),
-    "Kherson": (32.6169, 46.6354)
+    "Kyiv": (30.5146821, 50.4353132),
+    "Kharkiv": (36.2480789, 50.0019288),
+    "Donetsk": (37.8280342, 48.0019475),
+    "Luhansk": (39.3343843, 48.5697602),
+    "Zaporizhzhia": (35.1748628, 47.8592430),
+    "Kherson": (32.6006649, 46.6325372)
 }
 
 periods = {
